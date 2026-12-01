@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>KomisiKu — Pencatat Komisi Pribadi</title>
+    <meta
+      name="description"
+      content="Aplikasi pribadi local-first untuk mencatat, menghitung otomatis, dan memantau komisi pasien klinik harian, mingguan, dan bulanan."
+    />
+
+    <!-- PWA & iOS Home Screen Support -->
+    <meta name="theme-color" content="#F2F2F7" id="meta-theme-color" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" id="meta-ios-status-bar" />
+    <meta name="apple-mobile-web-app-title" content="KomisiKu" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('komisiku-theme') || 'system';
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            var tc = document.getElementById('meta-theme-color');
+            if (tc) tc.setAttribute('content', '#000000');
+            var sb = document.getElementById('meta-ios-status-bar');
+            if (sb) sb.setAttribute('content', 'black-translucent');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F2F2F7] text-[#111827] antialiased dark:bg-black dark:text-[#F5F5F7]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
